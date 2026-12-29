@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AsciiField from "@/components/AsciiField";
-import { siteConfig } from "@/lib/config";
+import ContactCard from "@/components/ContactCard";
+import ScrollReveal from "@/components/ScrollReveal";
+import { siGithub, siInstagram } from "simple-icons";
 
 export const metadata: Metadata = {
   title: "sw1ft_z",
   description: "Projects, skills and contact details of sw1ft_z, founder and developer at ByteFronts.",
 };
 
-// A project without an href is still in development: its card is not a link.
+// Projects without a URL are displayed as non-interactive cards.
 const projects = [
   { name: "ByteFronts website", about: "The studio site, with a dashboard and server listings.", href: "https://github.com/ByteFronts/bytefronts-web" },
   { name: "MineFriend", about: "Minecraft matching built around how you play, right inside Discord." },
@@ -21,8 +23,8 @@ const stack = [
   { group: "tools", tools: ["GitHub"] },
 ];
 const links = [
-  { label: "discord", href: siteConfig.discordInvite },
-  { label: "github", href: "https://github.com/sw1ftz" },
+  { label: "github", href: "https://github.com/sw1ftz", icon: siGithub },
+  { label: "instagram", href: "https://www.instagram.com/sw1ft_zyyy/", icon: siInstagram },
 ];
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
@@ -30,14 +32,16 @@ const link = `text-muted underline-offset-4 hover:text-brand hover:underline ${f
 const wrap = "mx-auto w-full max-w-6xl px-6";
 const h2 = "font-display text-4xl font-bold tracking-tight sm:text-6xl";
 
-// Terminal-style page: its own header and footer, an interactive ASCII hero, one green accent.
+// Terminal-inspired portfolio with an interactive ASCII hero.
 export default function Portfolio() {
   return (
-    <div id="top" className="flex w-full flex-1 flex-col font-mono">
-      <header className={`${wrap} flex items-center justify-between gap-4 py-6 text-sm`}>
-        <a href="#top" className={link}>sw1ft_z</a>
-        <nav aria-label="Main" className="flex gap-5">
+    <div id="top" className="portfolio flex w-full flex-1 flex-col font-mono">
+      <ScrollReveal />
+      <header className={`${wrap} portfolio-header flex items-center justify-between gap-4 py-6 text-sm`}>
+        <a href="#top" className={`${link} portfolio-wordmark`}><span aria-hidden="true">&gt;_</span> sw1ft_z<span aria-hidden="true">.</span></a>
+        <nav aria-label="Main" className="flex flex-wrap justify-end gap-x-4 gap-y-2 sm:gap-x-5">
           <a href="#projects" className={link}>projects</a>
+          <a href="#founder" className={link}>founder</a>
           <a href="#stack" className={link}>stack</a>
           <a href="#contact" className={link}>contact</a>
         </nav>
@@ -45,13 +49,13 @@ export default function Portfolio() {
 
       <main className="flex-1">
         {/* move the pointer to light the field up, click to send a wave */}
-        <section className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden border-y border-line">
-          <AsciiField />
+        <section className="portfolio-hero relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden border-y border-line">
+          <AsciiField rgb="28, 76, 255" />
           <div className={`${wrap} relative py-20`}>
-            <p data-ascii-quiet className="anim-hero w-fit text-sm text-brand">founder &amp; developer</p>
+            <p data-ascii-quiet className="hero-eyebrow anim-hero w-fit text-sm">founder &amp; developer</p>
             <h1
               data-ascii-quiet
-              className="anim-hero mt-4 w-fit font-sans text-[clamp(4rem,15vw,11rem)] font-bold leading-[0.9] tracking-[-0.01em]"
+              className="hero-title anim-hero mt-4 w-fit font-sans text-[clamp(4rem,15vw,11rem)] font-bold leading-[0.9] tracking-[-0.01em]"
               style={{ animationDelay: "0.08s" }}
             >
               sw1ft_z
@@ -65,10 +69,10 @@ export default function Portfolio() {
               Don&apos;t be afraid to make a difference.
             </p>
             <div data-ascii-quiet className="anim-hero mt-10 flex w-fit flex-wrap gap-3 text-sm" style={{ animationDelay: "0.24s" }}>
-              <a href="#contact" className={`bg-brand px-6 py-3.5 font-semibold text-bg hover:bg-fg ${focus}`}>
+              <a href="#contact" className={`portfolio-button portfolio-button-primary px-6 py-3.5 font-semibold ${focus}`}>
                 contact me
               </a>
-              <a href="#projects" className={`border border-line bg-bg px-6 py-3.5 hover:border-brand hover:text-brand ${focus}`}>
+              <a href="#projects" className={`portfolio-button portfolio-button-secondary border px-6 py-3.5 ${focus}`}>
                 view projects ↓
               </a>
             </div>
@@ -76,12 +80,14 @@ export default function Portfolio() {
         </section>
 
         <section id="projects" className={`${wrap} py-20 md:py-28`}>
-          <h2 className={h2}>Projects</h2>
+          <p className="section-label">01 / selected work</p>
+          <h2 className={`${h2} mt-4`}>Projects<span className="text-brand">.</span></h2>
+          <p className="section-intro">A selection of ideas, experiments, and things I’ve helped bring to life.</p>
           <ol className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
             {projects.map((p, i) => {
               const Card = p.href ? Link : "div";
               return (
-                <li key={p.name} className="bg-bg">
+                <li key={p.name} className="project-tile bg-bg">
                   <Card
                     href={p.href as string}
                     className={`flex h-full min-h-72 flex-col justify-between gap-10 p-8 ${p.href ? `group hover:bg-surface ${focus}` : ""}`}
@@ -109,15 +115,35 @@ export default function Portfolio() {
           </ol>
         </section>
 
+        <section id="founder" className={`${wrap} pb-20 md:pb-28`}>
+          <p className="section-label">02 / founded by me</p>
+          <h2 className={`${h2} mt-4`}>Building beyond code<span className="text-brand">.</span></h2>
+          <p className="section-intro">The teams and ideas I’m building as a founder.</p>
+          <div className="mt-12 grid gap-px border border-line bg-line md:grid-cols-2">
+            <article className="founder-card bg-bg p-8 sm:p-10">
+              <p className="section-label">01 / founder</p>
+              <h3 className="mt-8 font-display text-3xl font-bold tracking-tight sm:text-4xl">ByteFronts</h3>
+              <p className="mt-4 max-w-sm font-sans leading-relaxed text-muted">A tech studio building ideas for the gaming community.</p>
+            </article>
+            <article className="founder-card bg-bg p-8 sm:p-10">
+              <p className="section-label">02 / founder</p>
+              <h3 className="mt-8 font-display text-3xl font-bold tracking-tight sm:text-4xl">Aftershot Film</h3>
+              <p className="mt-4 max-w-sm font-sans leading-relaxed text-muted">A film studio bringing creative ideas to life.</p>
+            </article>
+          </div>
+        </section>
+
         <section id="stack" className={`${wrap} py-12`}>
-          <h2 className={h2}>Tech stack</h2>
+          <p className="section-label">03 / the toolkit</p>
+          <h2 className={`${h2} mt-4`}>Tech stack<span className="text-brand">.</span></h2>
+          <p className="section-intro">The tools I use to turn ideas into experiences.</p>
           <ul className="mt-10 border-t border-line">
             {stack.map(({ group, tools }) => (
-              <li key={group} className="grid gap-3 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
-                <span className="text-sm text-brand">{group}</span>
-                <ul className="flex flex-wrap gap-x-8 gap-y-2 font-display text-2xl text-muted sm:text-4xl">
+              <li key={group} className="stack-row grid gap-4 border-b border-line py-7 md:grid-cols-[12rem_1fr] md:items-baseline">
+                <span className="section-label">{group}</span>
+                <ul className="stack-tools flex flex-wrap gap-2 font-display">
                   {tools.map((t) => (
-                    <li key={t} className="hover:text-fg">{t}</li>
+                    <li key={t}>{t}</li>
                   ))}
                 </ul>
               </li>
@@ -126,12 +152,7 @@ export default function Portfolio() {
         </section>
 
         <section id="contact" className={`${wrap} py-20 md:py-28`}>
-          <a href={siteConfig.discordInvite} className={`group block bg-brand p-8 text-bg md:p-14 ${focus}`}>
-            <span className="block text-sm">have a project in mind?</span>
-            <span className="mt-4 block font-display text-4xl font-bold tracking-tight sm:text-7xl">
-              Work with me <span aria-hidden className="inline-block transition-transform group-hover:translate-x-3">→</span>
-            </span>
-          </a>
+          <ContactCard />
         </section>
       </main>
 
@@ -139,7 +160,7 @@ export default function Portfolio() {
         <span className="text-muted">© 2026 sw1ft_z</span>
         <div className="flex gap-5">
           {links.map((l) => (
-            <a key={l.label} href={l.href} className={link}>{l.label}</a>
+            <a key={l.label} href={l.href} className={`${link} inline-flex items-center gap-2`}><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={l.icon.path} /></svg>{l.label}</a>
           ))}
         </div>
       </footer>
