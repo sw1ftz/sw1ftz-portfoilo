@@ -1,145 +1,148 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import AsciiField from "@/components/AsciiField";
-import MatchCard from "@/components/MatchCard";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import Spotlight from "@/components/Spotlight";
 import { siteConfig } from "@/lib/config";
 
-const team = [
-  { name: "sw1ft_z", role: "Founder & Developer", bio: "Don't be afraid to make a difference.", href: "/portfolio/sw1ft_z" },
-  { name: "adx0.ry", role: "Software Engineer", bio: "La peace" },
-];
+export const metadata: Metadata = {
+  title: "sw1ft_z",
+  description: "Projects, skills and contact details of sw1ft_z, founder and developer at ByteFronts.",
+};
 
+// A project without an href is still in development: its card is not a link.
+const projects = [
+  { name: "ByteFronts website", about: "The studio site, with a dashboard and server listings.", href: "https://github.com/ByteFronts/bytefronts-web" },
+  { name: "MineFriend", about: "Minecraft matching built around how you play, right inside Discord." },
+  { name: "Film studio website", about: "A website for a film studio, currently in development." },
+];
+const stack = [
+  { group: "frontend", tools: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
+  { group: "backend", tools: ["Supabase", "Resend", "Zod"] },
+  { group: "hosting", tools: ["Vercel", "Cloudflare"] },
+  { group: "tools", tools: ["GitHub"] },
+];
 const links = [
-  { href: "#work", label: "Our work" },
-  { href: "#team", label: "Team" },
+  { label: "discord", href: siteConfig.discordInvite },
+  { label: "github", href: "https://github.com/sw1ftz" },
 ];
 
-const h2 = "font-medium text-4xl leading-none tracking-[-0.025em] sm:text-5xl";
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
+const link = `text-muted underline-offset-4 hover:text-brand hover:underline ${focus}`;
+const wrap = "mx-auto w-full max-w-6xl px-6";
+const h2 = "font-display text-4xl font-bold tracking-tight sm:text-6xl";
 
-// The ByteFronts company page is strictly black and white (.mono re-points the brand tokens).
-// Layout is a "blueprint frame": one column between dashed rails, sections split by .bp-join lines.
-export default function Home() {
+// Terminal-style page: its own header and footer, an interactive ASCII hero, one green accent.
+export default function Portfolio() {
   return (
-    <div className="mono contents">
-      <SiteHeader mono links={links} cta={{ href: "/contact", label: "Contact us" }} />
+    <div id="top" className="flex w-full flex-1 flex-col font-mono">
+      <header className={`${wrap} flex items-center justify-between gap-4 py-6 text-sm`}>
+        <a href="#top" className={link}>sw1ft_z</a>
+        <nav aria-label="Main" className="flex gap-5">
+          <a href="#projects" className={link}>projects</a>
+          <a href="#stack" className={link}>stack</a>
+          <a href="#contact" className={link}>contact</a>
+        </nav>
+      </header>
 
-      <main className="bp-dots flex-1 px-3 sm:px-6">
-        <div className="bp-frame mx-auto w-full max-w-6xl">
-          <section className="relative">
-            <Spotlight />
-            <div className="relative grid gap-12 px-6 pb-16 pt-20 md:grid-cols-[1fr_auto] md:items-end md:px-12 md:pb-24 md:pt-32">
-              <div>
-                <h1 className="anim-hero max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.035em]">
-                  We build the ideas others overlook.
-                </h1>
-                <p
-                  className="anim-hero mt-8 max-w-md text-lg leading-relaxed text-muted"
-                  style={{ animationDelay: "0.12s" }}
-                >
-                  In a world chasing the future, we choose to build it.
-                </p>
-                <div className="anim-hero mt-10 flex flex-wrap gap-3" style={{ animationDelay: "0.2s" }}>
-                  <a href="#work" className="btn btn-brand">View our work</a>
-                  <Link href="/contact" className="btn">Contact us</Link>
-                </div>
-              </div>
-
-              <div className="anim-hero flex flex-col gap-3 text-sm md:w-56" style={{ animationDelay: "0.3s" }}>
-                <p className="bp-callout px-4 py-3">
-                  <span className="block text-muted">Built by</span>
-                  2 Gamers, for all Gamers
-                </p>
-                <Link href="/minefriend" className="bp-callout px-4 py-3">
-                  <span className="block text-muted">Live now</span>
-                  MineFriend →
-                </Link>
-              </div>
+      <main className="flex-1">
+        {/* move the pointer to light the field up, click to send a wave */}
+        <section className="relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden border-y border-line">
+          <AsciiField />
+          <div className={`${wrap} relative py-20`}>
+            <p data-ascii-quiet className="anim-hero w-fit text-sm text-brand">founder &amp; developer</p>
+            <h1
+              data-ascii-quiet
+              className="anim-hero mt-4 w-fit font-sans text-[clamp(4rem,15vw,11rem)] font-bold leading-[0.9] tracking-[-0.01em]"
+              style={{ animationDelay: "0.08s" }}
+            >
+              sw1ft_z
+              <span aria-hidden className="animate-pulse text-brand motion-reduce:animate-none">.</span>
+            </h1>
+            <p
+              data-ascii-quiet
+              className="anim-hero mt-8 w-fit max-w-lg text-balance font-sans text-xl leading-snug text-muted sm:text-3xl"
+              style={{ animationDelay: "0.16s" }}
+            >
+              Don&apos;t be afraid to make a difference.
+            </p>
+            <div data-ascii-quiet className="anim-hero mt-10 flex w-fit flex-wrap gap-3 text-sm" style={{ animationDelay: "0.24s" }}>
+              <a href="#contact" className={`bg-brand px-6 py-3.5 font-semibold text-bg hover:bg-fg ${focus}`}>
+                contact me
+              </a>
+              <a href="#projects" className={`border border-line bg-bg px-6 py-3.5 hover:border-brand hover:text-brand ${focus}`}>
+                view projects ↓
+              </a>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="work" className="bp-join">
-            <h2 className={`${h2} px-6 pb-10 pt-10 md:px-12 md:pt-14`}>What we&apos;re building</h2>
-
-            <article className="grid border-t border-dashed border-line md:grid-cols-[1fr_minmax(0,26rem)]">
-              <div className="flex flex-col px-6 py-10 md:px-12 md:py-14">
-                <p className="text-sm text-muted">Available now</p>
-                <h3 className="mt-2 font-display text-4xl font-bold tracking-tight">MineFriend</h3>
-                <p className="mt-4 max-w-md leading-relaxed text-muted">
-                  Minecraft matching built around how you play. Find friends and servers that fit your style, right
-                  inside Discord.
-                </p>
-                <Link href="/minefriend" className="btn btn-brand mt-8 w-fit md:mt-auto">
-                  Open MineFriend
-                </Link>
-              </div>
-              <div className="border-t border-dashed border-line px-6 py-10 md:border-l md:border-t-0 md:px-10 md:py-14">
-                <div className="slot p-4 pb-5">
-                  <MatchCard
-                    label="Try it: tap a tag"
-                    name="Alex"
-                    subtitle="Java, evenings, chill"
-                    match={87}
-                    avatar="brand"
-                    tags={[{ text: "Survival", active: true }, { text: "Redstone" }, { text: "Building" }]}
-                  />
-                </div>
-              </div>
-            </article>
-
-            <div className="flex flex-col gap-2 border-t border-dashed border-line px-6 py-6 sm:flex-row sm:items-center sm:justify-between md:px-12">
-              <h3 className="text-lg font-medium">Next project</h3>
-              <p className="text-sm text-muted">In development. A website for a film studio.</p>
-            </div>
-          </section>
-
-          {/* clip with a margin so the canvas stays inside but the .bp-join corner squares still show */}
-          <section id="team" className="bp-join relative [overflow-clip-margin:8px] [overflow:clip]">
-            <AsciiField rgb="242, 245, 247" />
-            <h2 data-ascii-quiet className={`relative w-fit ${h2} px-6 pb-10 pt-10 md:px-12 md:pt-14`}>
-              The people behind the work
-            </h2>
-            <ul className="relative grid border-t border-dashed border-line md:grid-cols-2">
-              {team.map((m, i) => (
-                <li
-                  key={m.name}
-                  className={`bg-bg/80 px-6 py-10 md:px-10 ${i > 0 ? "border-t border-dashed border-line md:border-l md:border-t-0" : ""}`}
-                >
-                  <span
-                    aria-hidden
-                    className="flex h-12 w-12 rounded-full items-center justify-center bg-surface text-sm font-semibold uppercase"
+        <section id="projects" className={`${wrap} py-20 md:py-28`}>
+          <h2 className={h2}>Projects</h2>
+          <ol className="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+            {projects.map((p, i) => {
+              const Card = p.href ? Link : "div";
+              return (
+                <li key={p.name} className="bg-bg">
+                  <Card
+                    href={p.href as string}
+                    className={`flex h-full min-h-72 flex-col justify-between gap-10 p-8 ${p.href ? `group hover:bg-surface ${focus}` : ""}`}
                   >
-                    {m.name.slice(0, 2)}
-                  </span>
-                  <h3 className="mt-6 text-lg font-medium">{m.name}</h3>
-                  <p className="text-sm text-muted">{m.role}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-fg/80">{m.bio}</p>
-                  {m.href && (
-                    <Link href={m.href} className="nav-link mt-4 inline-block text-sm">
-                      View portfolio →
-                    </Link>
-                  )}
+                    <span className="flex items-start justify-between">
+                      <span aria-hidden className="font-display text-7xl font-bold leading-none text-line group-hover:text-brand">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {p.href ? (
+                        <span aria-hidden className="text-2xl text-muted transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-brand">
+                          ↗
+                        </span>
+                      ) : (
+                        <span className="border border-brand px-2 py-1 text-xs text-brand">{p.name === "Film studio website" ? "in development" : "project"}</span>
+                      )}
+                    </span>
+                    <span>
+                      <span className="block text-balance font-display text-3xl font-bold leading-tight tracking-tight">{p.name}</span>
+                      <span className="mt-3 block max-w-sm text-pretty font-sans text-base leading-relaxed text-muted">{p.about}</span>
+                    </span>
+                  </Card>
                 </li>
-              ))}
-            </ul>
-          </section>
+              );
+            })}
+          </ol>
+        </section>
 
-          <section id="contact" className="bp-join p-3 sm:p-6">
-            <div className="panel rounded-3xl bg-fg shadow-none [--ring:var(--bg)] [clip-path:none] px-6 py-10 text-bg md:px-12 md:py-14">
-              <h2 className={h2}>Get in touch</h2>
-              <p className="mt-5 max-w-md leading-relaxed text-bg/70">
-                Questions, partnerships or feedback? Send us a message, or reach the team on Discord.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn btn-brand bg-bg text-fg">Send us a message</Link>
-                <a href={siteConfig.discordInvite} className="btn text-bg">Join our Discord</a>
-              </div>
-            </div>
-          </section>
-        </div>
+        <section id="stack" className={`${wrap} py-12`}>
+          <h2 className={h2}>Tech stack</h2>
+          <ul className="mt-10 border-t border-line">
+            {stack.map(({ group, tools }) => (
+              <li key={group} className="grid gap-3 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:items-baseline">
+                <span className="text-sm text-brand">{group}</span>
+                <ul className="flex flex-wrap gap-x-8 gap-y-2 font-display text-2xl text-muted sm:text-4xl">
+                  {tools.map((t) => (
+                    <li key={t} className="hover:text-fg">{t}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" className={`${wrap} py-20 md:py-28`}>
+          <a href={siteConfig.discordInvite} className={`group block bg-brand p-8 text-bg md:p-14 ${focus}`}>
+            <span className="block text-sm">have a project in mind?</span>
+            <span className="mt-4 block font-display text-4xl font-bold tracking-tight sm:text-7xl">
+              Work with me <span aria-hidden className="inline-block transition-transform group-hover:translate-x-3">→</span>
+            </span>
+          </a>
+        </section>
       </main>
 
-      <SiteFooter mono />
+      <footer className={`${wrap} flex flex-wrap justify-between gap-4 border-t border-line py-6 text-xs`}>
+        <span className="text-muted">© 2026 sw1ft_z</span>
+        <div className="flex gap-5">
+          {links.map((l) => (
+            <a key={l.label} href={l.href} className={link}>{l.label}</a>
+          ))}
+        </div>
+      </footer>
     </div>
   );
 }

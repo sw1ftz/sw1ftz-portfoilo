@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/lib/config";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,14 +12,14 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const description = `${siteConfig.name} is a small tech startup building tools that make Minecraft more social.`;
+const description = "Projects, skills and contact details of sw1ft_z, founder and developer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
+  title: { default: "sw1ft_z", template: "%s | sw1ft_z" },
   description,
-  openGraph: { title: siteConfig.name, description, siteName: siteConfig.name, type: "website" },
-  twitter: { card: "summary_large_image", title: siteConfig.name, description },
+  openGraph: { title: "sw1ft_z", description, siteName: "sw1ft_z", type: "website" },
+  twitter: { card: "summary_large_image", title: "sw1ft_z", description },
 };
 
 export const viewport: Viewport = {

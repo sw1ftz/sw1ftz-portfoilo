@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   async redirects() {
-    return [{ source: "/servers/register", destination: "/dashboard", permanent: false }];
+    return [{ source: "/portfolio/sw1ft_z", destination: "/", permanent: false }];
   },
   partialPrefetching: true,
   turbopack: {
