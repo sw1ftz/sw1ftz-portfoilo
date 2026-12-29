@@ -23,7 +23,6 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Create a production build. |
 | `npm start` | Run the production build locally. |
 | `npm run lint` | Check the code with ESLint. |
-| `npm test` | Run the existing utility tests. |
 
 ## Customize
 
