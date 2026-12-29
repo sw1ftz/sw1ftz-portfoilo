@@ -1,72 +1,41 @@
-# ByteFronts website
+# sw1ft_z — Portfolio
 
-Landing page + registration form for the Minecraft friend-matching community.
-Players log in with Discord, fill in a short form, and the data is saved to Supabase.
-Matching and chat happen in your Discord server (a bot reads the same database).
+A personal portfolio for sw1ft_z, founder and developer. It showcases projects, the teams behind ByteFronts and Aftershot Film, a technology stack, and ways to get in touch.
 
-Stack: Next.js (App Router) · TypeScript · Tailwind CSS · Supabase (Postgres + Auth) · Vercel
+Built with Next.js (App Router), React, TypeScript, and Tailwind CSS. The site includes an interactive ASCII background, scroll reveals, and an accessible contact dialog. Icons come from Lucide and Simple Icons.
 
-## 1. Run it locally
+## Run locally
+
+Requires Node.js 20.9 or newer and npm.
 
 ```bash
-npm install
-cp .env.example .env.local   # Windows: copy .env.example .env.local
-npm run dev                  # http://localhost:3000
+npm ci
+npm run dev
 ```
 
-Edit `src/lib/config.ts` (or the `NEXT_PUBLIC_*` values in `.env.local`) for your site name,
-Minecraft server address and Discord invite link.
+Open [http://localhost:3000](http://localhost:3000).
 
-## 2. Set up Supabase (free tier is fine)
+## Commands
 
-1. Create a project at https://supabase.com.
-2. **SQL Editor** → paste and run `supabase/schema.sql` (creates the `registrations` table with row-level security).
-3. **Project Settings → API**: copy the Project URL and the anon/publishable key into `.env.local`.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm run build` | Create a production build. |
+| `npm start` | Run the production build locally. |
+| `npm run lint` | Check the code with ESLint. |
+| `npm test` | Run the existing utility tests. |
 
-## 3. Set up Discord login
+## Customize
 
-1. https://discord.com/developers/applications → **New Application**.
-2. **OAuth2**: copy the Client ID and Client Secret. Add this redirect URL:
-   `https://YOUR-PROJECT.supabase.co/auth/v1/callback`
-3. Supabase → **Authentication → Providers → Discord**: enable it and paste the Client ID and Secret.
-4. Supabase → **Authentication → URL Configuration**: set Site URL to your site, and add
-   `http://localhost:3000/**` and your production URL (`https://yourdomain.com/**`) to Redirect URLs.
+- `src/app/page.tsx` — portfolio text, projects, founder section, tech stack, and footer links.
+- `src/components/ContactCard.tsx` — contact dialog, email address, and Instagram link.
+- `src/components/AsciiField.tsx` — interactive ASCII background.
+- `src/components/ScrollReveal.tsx` — scroll reveal behavior.
+- `src/app/globals.css` — colors, layout, and animation styles.
+- `src/app/layout.tsx` — site-wide metadata.
 
-## 4. Deploy
+The portfolio runs locally without environment variables. For production, set `NEXT_PUBLIC_SITE_URL` to the public site URL (for example, `https://example.com`) so metadata, the sitemap, and robots.txt use the correct address. If unset, they default to `http://localhost:3000`.
 
-Push to GitHub, import the repo in Vercel, and add the same environment variables there.
-Then update the Supabase Site URL / Redirect URLs to your production domain.
+## Deploy
 
-## Using your Cloudflare domain
-
-Recommended: host on Vercel and keep Cloudflare as your DNS.
-
-1. Vercel project → **Settings → Domains** → add `yourdomain.com` (and `www.yourdomain.com`).
-   Vercel shows the exact DNS records to create.
-2. Cloudflare → your domain → **DNS → Records**: add those records exactly as Vercel shows them.
-   Set the proxy status to **DNS only** (grey cloud). It is the simplest setup; if you turn the
-   orange-cloud proxy on, set **SSL/TLS** to **Full (strict)**.
-3. Vercel → **Settings → Environment Variables**: set `NEXT_PUBLIC_SITE_URL=https://yourdomain.com`, then redeploy.
-4. Supabase → **Authentication → URL Configuration**: set **Site URL** to `https://yourdomain.com` and add
-   `https://yourdomain.com/**` (and the `www` version if you use it) to **Redirect URLs**.
-5. The Discord developer portal needs no change: its redirect URL is still the Supabase callback
-   (`https://YOUR-PROJECT.supabase.co/auth/v1/callback`).
-
-### Account deletion needs the service role key
-
-"Delete my account" removes the user's login, which only Supabase's service role key can do. Set
-`SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API) as a **server-only** variable in `.env.local` and in
-Vercel. It has no `NEXT_PUBLIC_` prefix, so it is never sent to the browser. Without it the button shows an
-error and deletes nothing.
-
-## 5. The Discord bot (next step)
-
-The bot should use Supabase's **service role key** (server-side only, never in this website or in git)
-to read the `registrations` table. Match on `discord_id`, `edition`, `play_styles`, `timezone`,
-`language` and `age_range` (keep `13-15` / `16-17` away from adult matches).
-
-## Notes
-
-- The Discord ID is taken from the verified login, not from the form, so nobody can register as someone else.
-- Players can update or delete their registration on `/register`.
-- Before launch, add a short privacy policy and terms page.
+Connect the repository to a Next.js hosting provider, set `NEXT_PUBLIC_SITE_URL`, and deploy using the `npm run build` command. The previous `/portfolio/sw1ft_z` URL redirects to the homepage.
